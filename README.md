@@ -38,6 +38,8 @@ Die Formeln stehen im 📐-Expander der App.
 
 Die Messreihen liegen vorgerechnet in `gap_daten.json` (`tools/gap_erzeugen.py`, mit `--check`); die Wolke in Experiment 1 und das Beispiel rechnen live.
 
+**Zum Namen:** „REINFORCE“ steht hier für ein Verfahren in Anlehnung an Williams (1992, Machine Learning 8, 229–256, Abschnitte 4 bis 6), nicht für dessen Verfahren unverändert: Die Demo verrechnet je Schritt die Restkosten der Episode (in der Arbeit: eine Bewertung am Episodenende, den Fall je Schritt deutet sie nur an) und schätzt die Basislinien „Zeitmittel“ und „quadratisch“ (außer der Fassung mit Nachbarstapel) aus demselben Stapel (dort darf die Basislinie nicht von den Ausgaben der Politik abhängen). Auch der normierte Schritt geht über ihre Form hinaus (dort hängt die Schrittweite höchstens von den Gewichten und der Zeit ab). Die Sätze der Arbeit nimmt die Demo deshalb nicht in Anspruch.
+
 ## Befunde (gemessen, keine Behauptungen)
 
 Die Messzahlen stehen in `gap_daten.json` (J* der Stellgrenze in `gap_constants.py`) und werden von `tests/test_claims.py` geprüft.

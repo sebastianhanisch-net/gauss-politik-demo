@@ -333,6 +333,8 @@ with st.expander("📐 Mathematische Formulierung"):
 **Geschätzte Richtung** (REINFORCE, je Episode die Restkosten $G_t=\sum_{s\ge t} c_s$):
 $$g = -\frac{1}{ET}\sum_{\text{Episoden}}\sum_{t=0}^{T-1} \frac{\varepsilon_t\, x_t^\top}{\sigma}\,\big(G_t - b_t\big), \qquad K \leftarrow K - \alpha g \quad \text{oder} \quad K \leftarrow K - \alpha \frac{g}{\lVert g\rVert}.$$
 
+REINFORCE steht hier für ein Verfahren **in Anlehnung an** Williams (1992): Restkosten je Schritt, zwei der Basislinien aus demselben Stapel geschätzt, wahlweise normierte Schritte. Die Sätze der Arbeit werden nicht in Anspruch genommen.
+
 **Basislinien:** keine ($b_t=0$), Zeitmittel der Episoden des Stapels, in $x_t$ quadratische und in der Restzeit lineare Funktion (Kleinste Quadrate am selben Stapel), exakte Restwerte $V_t(x)$. Bei wenigen Episoden verkürzt eine Basislinie aus demselben Stapel das Mittel der Schätzung.
 
 **Was geschätzt wird:** der Gradient der Kosten über $T$ Schritte, $J_T(K) = \frac1T\,\mathbb E\big[\sum_{t<T} c_t\big]$, nicht der stationäre Mittelwert $J(K)$.
